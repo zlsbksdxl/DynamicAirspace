@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dynamic Airspace: A Benchmark for 4D Semantic Occupancy Generation for UAV</title>
+  <meta name="description" content="UAVX is a CARLA-Air based platform that records synchronized UAV observations, 6-DoF poses, actor states and 4D semantic occupancy. We benchmark six representative 4D occupancy generation methods under complex 6-DoF UAV motion.">
+  <meta name="keywords" content="UAV, world model, 4D occupancy, semantic occupancy generation, 6-DoF, benchmark, CARLA-Air, UAVX">
+  <meta name="author" content="Wenli Nong, Mingkang Zhou, Wenzhuo Zhou, Yixin Zhang, Lei Wang, Tianyu Wang, Yue Yao">
+  <meta name="citation_title" content="Dynamic Airspace: A Benchmark for 4D Semantic Occupancy Generation for UAV">
+  <meta name="citation_author" content="Nong, Wenli">
+  <meta name="citation_author" content="Zhou, Mingkang">
+  <meta name="citation_author" content="Zhou, Wenzhuo">
+  <meta name="citation_author" content="Zhang, Yixin">
+  <meta name="citation_author" content="Wang, Lei">
+  <meta name="citation_author" content="Wang, Tianyu">
+  <meta name="citation_author" content="Yao, Yue">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="theme-color" content="#ff8c42">
+
+  <!-- Social preview (update og:url / og:image if the repository or domain changes) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UAVX">
+  <meta property="og:title" content="Dynamic Airspace: A Benchmark for 4D Semantic Occupancy Generation for UAV">
+  <meta property="og:description" content="UAVX collects synchronized observations, 6-DoF poses, actor states and 4D semantic occupancy for UAV world modeling.">
+  <meta property="og:url" content="https://zlsbksdxl.github.io/DynamicAirspace/">
+  <meta property="og:image" content="https://zlsbksdxl.github.io/DynamicAirspace/static/images/social_preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dynamic Airspace: A Benchmark for 4D Semantic Occupancy Generation for UAV">
+  <meta name="twitter:description" content="UAVX collects synchronized observations, 6-DoF poses, actor states and 4D semantic occupancy for UAV world modeling.">
+  <meta name="twitter:image" content="https://zlsbksdxl.github.io/DynamicAirspace/static/images/social_preview.jpg">
+
+  <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg">
+  <link rel="preload" href="static/fonts/InterVariable-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="static/css/style.css">
+  <script defer src="static/js/main.js"></script>
+</head>
+<body>
+
+  <nav class="site-navbar" aria-label="Primary">
+    <div class="site-navbar-inner">
+      <a class="site-brand" href="#top">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <defs><linearGradient id="brand-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6b6b"/><stop offset="1" stop-color="#ffa500"/></linearGradient></defs>
+          <rect width="64" height="64" rx="16" fill="url(#brand-grad)"/>
+          <g stroke="#fff" stroke-width="4.5" stroke-linecap="round" fill="none">
+            <path d="M22 22 42 42M42 22 22 42"/>
+            <circle cx="18" cy="18" r="7"/><circle cx="46" cy="18" r="7"/><circle cx="18" cy="46" r="7"/><circle cx="46" cy="46" r="7"/>
+          </g>
+          <rect x="26" y="26" width="12" height="12" rx="3" fill="#fff"/>
+        </svg>
+        <span class="brand-text">UAVX</span>
+      </a>
+      <div class="site-links">
+        <span class="nav-pill" aria-hidden="true"></span>
+        <a class="site-link optional" href="#platform">Platform</a>
+        <a class="site-link" href="#dataset">Dataset</a>
+        <a class="site-link" href="#benchmark">Benchmark</a>
+        <a class="site-link optional" href="#bibtex">BibTeX</a>
+      </div>
+    </div>
+    <span class="nav-progress" aria-hidden="true"></span>
+  </nav>
+
+  <button class="scroll-to-top" type="button" title="Scroll to top" aria-label="Scroll to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+  </button>
+
+  <main id="top">
+
+    <!-- ===================== Title ===================== -->
+    <header class="hero">
+      <div class="container">
+        <h1 class="publication-title"><span class="title-accent">Dynamic Airspace</span>: A Benchmark for 4D Semantic Occupancy Generation for UAV</h1>
+
+        <div class="publication-authors">
+          <span class="author-block">Wenli Nong<sup>1,2*</sup>,</span>
+          <span class="author-block">Mingkang Zhou<sup>2*</sup>,</span>
+          <span class="author-block">Wenzhuo Zhou<sup>2</sup>,</span>
+          <span class="author-block">Yixin Zhang<sup>2</sup>,</span>
+          <span class="author-block">Lei Wang<sup>3</sup>,</span>
+          <span class="author-block">Tianyu Wang<sup>4</sup>,</span>
+          <span class="author-block">Yue Yao<sup>2†</sup></span>
+        </div>
+        <div class="affiliations">
+          <span><sup>1</sup>Xi'an Jiaotong University</span>
+          <span><sup>2</sup>Shandong University</span>
+          <span><sup>3</sup>Griffith University</span>
+          <span><sup>4</sup>MBZUAI</span>
+        </div>
+        <div class="author-notes">
+          <span><sup>*</sup>Equal contribution</span>
+          <span><sup>†</sup>Corresponding author</span>
+        </div>
+
+        <!-- Links: replace href="#" and remove "is-soon" + the Soon chip once each resource is public. -->
+        <div class="publication-links">
+          <a class="button is-soon" aria-disabled="true" tabindex="-1">
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm-1 1.5L18.5 9H13zM8 13h8v1.6H8zm0 3.4h8V18H8zm0-6.8h3.5v1.6H8z"/></svg>
+            <span>Paper</span><span class="soon-chip">Soon</span>
+          </a>
+          <a class="button is-soon" aria-disabled="true" tabindex="-1">
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.8423 0a1.0037 1.0037 0 0 0-.922.6078c-.1536.3687-.0438.6275.2938 1.1113l6.9185 8.3597-1.0223 1.1058a1.0393 1.0393 0 0 0 .003 1.4229l1.2292 1.3135-5.4391 6.4444c-.2803.299-.4538.823-.2971 1.1986a1.0253 1.0253 0 0 0 .9585.635.9133.9133 0 0 0 .6891-.3405l5.783-6.126 7.4902 8.0051a.8527.8527 0 0 0 .6835.2597.9575.9575 0 0 0 .8777-.6138c.1577-.377-.017-.7502-.306-1.1407l-7.0518-8.3418 1.0632-1.13a.9626.9626 0 0 0 .0089-1.3165L4.6336.4639s-.3733-.4535-.768-.463zm0 .272h.0166c.2179.0052.4874.2715.5644.3639l.005.006.0052.0055 10.169 10.9905a.6915.6915 0 0 1-.0072.945l-1.0666 1.133-1.4982-1.7724-8.5994-10.39c-.3286-.472-.352-.6183-.2592-.841a.7307.7307 0 0 1 .6704-.4401Zm14.341 1.5701a.877.877 0 0 0-.6554.2418l-5.6962 6.1584 1.6944 1.8319 5.3089-6.5138c.3251-.4335.479-.6603.3247-1.0292a1.1205 1.1205 0 0 0-.9763-.689zm-7.6557 12.2823 1.3186 1.4135-5.7864 6.1295a.6494.6494 0 0 1-.4959.26.7516.7516 0 0 1-.706-.4669c-.1119-.2682.0359-.6864.2442-.9083l.0051-.0055.0047-.0055z"/></svg>
+            <span>arXiv</span><span class="soon-chip">Soon</span>
+          </a>
+          <a class="button" href="https://github.com/zlsbksdxl/DynamicAirspace" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            <span>Code</span><span class="soon-chip">Soon</span>
+          </a>
+          <a class="button is-soon" aria-disabled="true" tabindex="-1">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v13c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3v-13"/><path d="M4.5 12c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3"/></svg>
+            <span>Dataset</span><span class="soon-chip">Soon</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================== Teaser ===================== -->
+    <section class="teaser" aria-label="Teaser">
+      <div class="container teaser-wide">
+        <video class="teaser-video" autoplay muted loop playsinline preload="auto"
+               poster="static/images/teaser_poster.webp"
+               aria-label="A one-minute UAVX sequence flown along streets with dense traffic: an overview of RGB and depth from six cameras, the semantic LiDAR point cloud and the 4D semantic occupancy, followed by each camera in a two-by-two view of RGB, depth, point cloud and occupancy">
+          <source src="static/videos/teaser.mp4" type="video/mp4">
+        </video>
+        <ul class="legend" aria-label="Semantic classes and depth colours">
+          <li><span class="swatch" style="background:#8a8a8a"></span>Road</li>
+          <li><span class="swatch" style="background:#d266ba"></span>Sidewalk</li>
+          <li><span class="swatch" style="background:#2a72d2"></span>Building</li>
+          <li><span class="swatch" style="background:#ee963c"></span>Barrier</li>
+          <li><span class="swatch" style="background:#722aae"></span>Pole / sign / light</li>
+          <li><span class="swatch" style="background:#2aae5a"></span>Vegetation</li>
+          <li><span class="swatch" style="background:#a27e42"></span>Terrain</li>
+          <li><span class="swatch" style="background:#e23b3b"></span>Pedestrian</li>
+          <li><span class="swatch" style="background:#f6c612"></span>Vehicle</li>
+          <li><span class="swatch" style="background:#78c4d2"></span>Other object</li>
+          <li><span class="swatch" style="background:#cdcdd4"></span>Unlabeled</li>
+          <li><span class="swatch" style="background:#ff503c;border-radius:50%"></span>UAV</li>
+          <li><span class="depth-bar"></span>Depth: near → far</li>
+        </ul>
+      </div>
+
+      <div class="container">
+        <div class="tldr">
+          <span class="tldr-title">TL;DR</span>
+          <ul class="icon-list">
+            <li><span class="emoji" aria-hidden="true">🆘</span><span>Many UAV world models still predict the future as <b>2D video</b>, but UAVs move freely with <b><span class="nobr">6-DoF</span> motion</b> in 3D space, so future prediction should capture the <b>3D dynamic airspace</b>, including changes along the vertical axis.</span></li>
+            <li><span class="emoji" aria-hidden="true">🧊</span><span>We formulate future airspace prediction as <b>4D semantic occupancy generation</b> and present <b>UAVX</b>, a platform built on CARLA-Air that records synchronized UAV observations, poses, dynamic actor states and 4D semantic occupancy along <span class="nobr">6-DoF</span> trajectories.</span></li>
+            <li><span class="emoji" aria-hidden="true">📊</span><span>The collected data contain <b>34,641 synchronized frames</b> across 6 towns, 10 flight routes and 3 traffic densities, evaluated with a unified protocol for reconstruction, temporal consistency, generation quality and conditional control.</span></li>
+            <li><span class="emoji" aria-hidden="true">💡</span><span>Benchmarking <b>six representative methods</b> shows that temporal consistency remains a major challenge: even the best-performing method, GenieDrive, reaches only <b>65.31%</b>. Methods that model the temporal evolution of UAV motion tend to perform better.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Abstract ===================== -->
+    <section class="section is-light" id="abstract">
+      <div class="container">
+        <h2 class="section-title">Abstract</h2>
+        <div class="abstract-card">
+          <input type="checkbox" id="abstract-toggle" class="abstract-toggle">
+          <div class="prose abstract-content">
+            <p>
+              <span class="lede">World models are becoming important for UAV embodied intelligence, as they enable agents to anticipate future
+              environmental states before taking actions.</span> However, many existing UAV world models still formulate world prediction
+              primarily as 2D video generation, which overlooks the inherently 3D nature of UAV motion. Unlike ground agents, UAVs
+              move freely in 3D space, and their future prediction should therefore capture 3D dynamic airspace, particularly
+              changes in altitude along the vertical axis. Thus, in this paper, we present <strong class="hl">UAVX</strong>, a platform collecting large-scale
+              data of dynamic 3D airspace for UAV world modeling. Specifically, we formulate future airspace prediction as <strong class="hl">4D
+              semantic occupancy generation</strong>, where the 3D occupancy and semantic state of the environment are predicted over time.
+              We simulate UAV motion with <strong class="hl"><span class="nobr">6-DoF</span></strong> control in large-scale 3D environments. As UAVX moves along <span class="nobr">6-DoF</span> trajectories, our system continuously records UAV observations together with the corresponding 4D semantic occupancy evolution,
+              forming a large-scale benchmark for learning and evaluating future airspace prediction. Experimentally, we benchmark six representative methods on UAVX. The results show that existing methods
+              generally struggle with 4D semantic occupancy generation under complex <span class="nobr">6-DoF</span> UAV motion, with temporal consistency
+              remaining a major challenge. Even the best-performing method, GenieDrive, achieves only <strong class="hl">65.31%</strong> on the temporal
+              consistency metric. Meanwhile, our benchmark shows that methods that explicitly model the temporal evolution of UAV
+              motion tend to achieve better performance, suggesting that <strong class="hl"><span class="nobr">motion-aware</span> temporal modeling</strong> is a promising direction
+              for future UAV world models.
+            </p>
+          </div>
+          <label for="abstract-toggle" class="abstract-toggle-btn">
+            <span class="expand-text">Show more</span>
+            <span class="collapse-text">Show less</span>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Overview ===================== -->
+    <section class="section" id="overview">
+      <div class="container">
+        <h2 class="section-title">Overview</h2>
+      </div>
+      <div class="container is-wide">
+        <figure class="figure">
+          <img src="static/images/overview.webp" width="2600" height="1107" loading="lazy"
+               alt="Overview of UAVX. Flight command examples (ascend and yaw left, forward and hold altitude, descend and yaw right) with camera views and 4D semantic occupancy; 4D semantic occupancy under 6-DoF UAV motion, conditioned on scene history, the 6-DoF trajectory and planar, vertical and yaw flight commands; on the right, existing aerial world models, UAV-specific challenges and why a 4D occupancy world model is needed.">
+          <figcaption class="figure-caption">UAVX synchronizes multi-view observations, <span class="nobr">6-DoF</span> UAV trajectories and temporally aligned 4D semantic occupancy sequences</figcaption>
+        </figure>
+      </div>
+      <div class="container">
+        <div class="prose" style="margin-top:2rem">
+          <p>
+            <span class="emoji-inline" aria-hidden="true">🆘</span> <b>Challenge:</b> Many existing aerial world models predict future <b>2D observations</b> or the UAV's own
+            <b>trajectory</b>, which describe how the future may look or where the UAV goes, but not how the surrounding 3D
+            space evolves. UAVs translate along all three axes and rotate in roll, pitch and yaw. Such <span class="nobr">6-DoF</span> ego-motion causes
+            rapid viewpoint changes and large spatial variation across observations, vertical motion changes the observed
+            structure, and high-speed flight increases inter-frame variation. Models must align observations over time and
+            distinguish motion-induced changes from actual changes in the environment.
+          </p>
+          <p>
+            <span class="emoji-inline" aria-hidden="true">💡</span> <b>Solution:</b> We represent the future airspace as <b>4D semantic occupancy</b>: temporally evolving voxel
+            sequences that describe what occupies the space, where each element is located, and how the scene changes over
+            time. To learn and evaluate such UAV world models, we build <b>UAVX</b>, which collects temporally aligned 4D
+            semantic occupancy along continuous <span class="nobr">6-DoF</span> flight trajectories. Each sequence comes with the scene history, the
+            <span class="nobr">6-DoF</span> trajectory and planar, vertical and yaw <b>flight commands</b>, the conditions for motion-conditioned
+            world modeling.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Platform ===================== -->
+    <section class="section is-light" id="platform">
+      <div class="container">
+        <h2 class="section-title">The UAVX Platform</h2>
+        <div class="prose narrow">
+          <p>
+            UAVX is implemented in <a href="https://arxiv.org/abs/2603.28032" target="_blank" rel="noopener">CARLA-Air</a>,
+            which combines large-scale CARLA urban scenes and dynamic traffic with multirotor UAV simulation. It replays UAV
+            trajectories while synchronously collecting sensor observations, UAV poses and scene states, and turns them into
+            temporally aligned 4D semantic occupancy sequences together with the corresponding trajectories and flight commands.
+          </p>
+        </div>
+        <figure class="figure" style="margin-top:2rem">
+          <img src="static/images/platform.webp" width="2600" height="854" loading="lazy"
+               alt="UAVX pipeline: CARLA towns with low, medium and high traffic and a 6-DoF trajectory are replayed in the CarlaAir simulator; six-view RGB, depth and semantic images, a 64-beam LiDAR and twelve semantic LiDARs are recorded with UAV pose and actor states; semantic refinement, gravity alignment and voxelization produce 4D occupancy that is packaged with scene flow, commands and trajectories into the UAVX dataset.">
+        </figure>
+        <ol class="steps">
+          <li><b><span class="nobr">6-DoF</span> trajectory replay.</b> UAV trajectories are replayed in several towns, and each trajectory is replayed
+            under <b>low, medium and high</b> traffic densities while the UAV trajectory itself is kept unchanged.</li>
+          <li><b>Synchronized recording.</b> At every time step UAVX records six-view RGB, depth and semantic images, an
+            onboard LiDAR scan and the UAV pose, together with the poses, velocities and 3D bounding boxes of surrounding
+            vehicles and pedestrians. Twelve semantic LiDARs provide dense observations for the occupancy. All data of a time
+            step are aligned to the same CARLA frame.</li>
+          <li><b>Semantic refinement.</b> Point clouds from different viewpoints are fused in a common frame. Synchronized
+            semantic images and depth maps refine unreliable labels, and a label is updated only when projection and depth agree
+            and no semantic conflict occurs across views, so the positions of existing points are preserved.</li>
+          <li><b>Gravity alignment and voxelization.</b> Points are expressed in a frame that follows the UAV position and
+            heading but not its roll and pitch, then discretized into a UAV-centered semantic voxel grid. LiDAR ray tracing
+            estimates free space, and regions without observational support remain invalid.</li>
+          <li><b>4D packaging.</b> Multi-frame static information supplements sparsely observed structures, and synchronized
+            actor states provide correspondences for moving objects and scene flow. Occupancy grids, validity masks, relative
+            poses and scene flow form 4D sequences that are paired with the UAV trajectory and flight commands.</li>
+        </ol>
+
+        <h3 class="sub-title">Gravity Alignment</h3>
+        <figure class="figure">
+          <img src="static/images/gravity_alignment.webp" width="2000" height="853" loading="lazy"
+               alt="Before gravity alignment, voxel grids tilt with UAV pitch changes (pitch 30 degrees at T=16 and T=24); in the gravity-aligned frame the voxel structure stays consistent.">
+        </figure>
+        <div class="equation">
+          <math display="block">
+            <msubsup><mi>𝐪</mi><mi>t</mi><mi>g</mi></msubsup>
+            <mo>=</mo>
+            <msub><mi>𝐑</mi><mi>z</mi></msub>
+            <msup><mrow><mo stretchy="false">(</mo><msub><mi>ψ</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow><mo>⊤</mo></msup>
+            <mrow><mo stretchy="false">(</mo><mi>𝐪</mi><mo>−</mo><msub><mi>𝐭</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow>
+          </math>
+        </div>
+        <div class="prose narrow">
+          <p>
+            UAV attitude changes, especially in pitch and roll, can severely distort UAV-centered voxel representations. A world
+            point <b>q</b> is therefore mapped into the gravity-aligned frame of time <i>t</i> using only the UAV translation
+            <b>t</b><sub><i>t</i></sub> and yaw <i>ψ</i><sub><i>t</i></sub>. The grid follows the UAV position and heading while
+            removing roll and pitch, which keeps voxel structures consistent across time.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Dataset ===================== -->
+    <section class="section" id="dataset">
+      <div class="container">
+        <h2 class="section-title">The UAVX Dataset</h2>
+        <div class="stat-grid">
+          <div class="stat"><span class="stat-value">34,641</span><span class="stat-label">Synchronized frames</span></div>
+          <div class="stat"><span class="stat-value">6</span><span class="stat-label">Towns</span></div>
+          <div class="stat"><span class="stat-value">10</span><span class="stat-label">Flight routes</span></div>
+          <div class="stat"><span class="stat-value">30</span><span class="stat-label">Route–density sequences</span></div>
+          <div class="stat"><span class="stat-value">3</span><span class="stat-label">Traffic densities</span></div>
+          <div class="stat"><span class="stat-value">16<span class="unit"> @ 10 Hz</span></span><span class="stat-label">Frames per clip</span></div>
+          <div class="stat"><span class="stat-value">128×128×64</span><span class="stat-label">Voxel grid</span></div>
+          <div class="stat"><span class="stat-value">12</span><span class="stat-label">Semantic classes</span></div>
+        </div>
+
+        <figure class="figure">
+          <img src="static/images/dataset_statistics.webp" width="2600" height="713" loading="lazy"
+               alt="(a) Town-disjoint splits: 23,241 training, 5,985 validation and 5,415 test frames. (b) Average vehicles and pedestrians within 120 m per frame: low 5.05 and 8.60, medium 12.75 and 24.01, high 23.74 and 48.67. (c) Command distribution over 11,397 16-frame windows: planar forward 59.6%, vertical altitude hold 49.2%, yaw heading hold 82.5%.">
+        </figure>
+        <div class="prose narrow" style="margin-top:1.5rem">
+          <p>
+            Frames are split by town into <b>training</b>, <b>validation</b> and <b>test</b> sets, so no town appears in more
+            than one split. Dynamic actors are counted within 120&nbsp;m of the UAV, and planar, vertical and yaw commands are
+            counted over 11,397 unique 16-frame trajectory windows.
+          </p>
+        </div>
+
+        <div class="spec-grid">
+          <div class="card">
+            <h3><span class="emoji-inline" aria-hidden="true">🧭</span>Benchmark specification</h3>
+            <dl class="spec">
+              <dt>Frame</dt><dd>Gravity-aligned, UAV at origin; x forward, y left, z up</dd>
+              <dt>Range</dt><dd>x, y ∈ [−25.6,&nbsp;25.6]&nbsp;m; z ∈ [−30.0,&nbsp;10.0]&nbsp;m</dd>
+              <dt>Voxel size</dt><dd>0.4&nbsp;×&nbsp;0.4&nbsp;×&nbsp;0.625&nbsp;m</dd>
+              <dt>Clip</dt><dd>16 frames at 10 Hz (1.5 s horizon)</dd>
+              <dt>Labels</dt><dd>12 classes; 0 = free, 11 ignored</dd>
+              <dt>Test set</dt><dd>5,940 evaluation clips, seeds 0 / 1 / 2</dd>
+            </dl>
+          </div>
+          <div class="card">
+            <h3><span class="emoji-inline" aria-hidden="true">🗂️</span>Town-disjoint splits</h3>
+            <div class="split-bar" role="img" aria-label="Train 67.1 percent, validation 17.3 percent, test 15.6 percent">
+              <span style="width:67.1%"></span><span style="width:17.3%"></span><span style="width:15.6%"></span>
+            </div>
+            <dl class="spec">
+              <dt>Train</dt><dd>23,241 frames (67.1%)</dd>
+              <dt>Validation</dt><dd>5,985 frames (17.3%)</dd>
+              <dt>Test</dt><dd>5,415 frames (15.6%)</dd>
+              <dt>Sequences</dt><dd>Occupancy, validity masks, relative poses and scene flow, paired with the UAV trajectory and flight commands</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Evaluation protocol ===================== -->
+    <section class="section is-light" id="protocol">
+      <div class="container">
+        <h2 class="section-title">Evaluation Protocol</h2>
+        <div class="prose narrow" style="margin-bottom:2rem">
+          <p>
+            All methods are evaluated with the same semantic taxonomy, voxel grid, clip definition and data split. The protocol
+            covers four complementary dimensions, and temporal metrics compensate the full relative SE(3) motion of the UAV.
+          </p>
+        </div>
+        <div class="metric-grid">
+          <div class="card metric-card">
+            <h3><span class="emoji-inline" aria-hidden="true">🧱</span>Reconstruction</h3>
+            <p>Preservation of spatial geometry and semantics, including boundary displacement at one-voxel resolution and occupancy changes after ego-motion compensation.</p>
+            <ul class="chips"><li>mIoU</li><li>bIoU</li><li>Surface F@1v</li><li>Change IoU</li></ul>
+          </div>
+          <div class="card metric-card">
+            <h3><span class="emoji-inline" aria-hidden="true">⏱️</span>Temporal consistency</h3>
+            <p>Stability of static background after <span class="nobr">6-DoF</span> alignment, shape preservation of moving objects, and semantic changes in regions that should stay stable.</p>
+            <ul class="chips"><li>BG-Cons.</li><li>FGSC</li><li>SemFlicker</li></ul>
+          </div>
+          <div class="card metric-card">
+            <h3><span class="emoji-inline" aria-hidden="true">🎲</span>Generation distribution quality</h3>
+            <p>Realism, distributional similarity, coverage and diversity of generated clips, measured on rendered 2D images and on 3D occupancy features.</p>
+            <ul class="chips"><li>IS</li><li>FID</li><li>KID</li><li>Precision</li><li>Recall</li></ul>
+          </div>
+          <div class="card metric-card">
+            <h3><span class="emoji-inline" aria-hidden="true">🕹️</span>Conditional control</h3>
+            <p>Trajectory following in 3D space and command following on the planar, vertical and yaw axes, using a frozen three-head command recognizer.</p>
+            <ul class="chips"><li>ADE / FDE</li><li>Velocity MAE</li><li>Yaw MAE</li><li>Command accuracy</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Benchmark ===================== -->
+    <section class="section" id="benchmark">
+      <div class="container is-wide">
+        <h2 class="section-title">Benchmark Results</h2>
+        <div class="prose narrow" style="margin-bottom:2rem">
+          <p>
+            We evaluate static triplane diffusion (SemCity, a single-frame reference), autoregressive forecasting (OccWorld and
+            GenieDrive) and 4D conditional diffusion (OccSora, DynamicCity and UniScene). All models are trained from scratch on
+            the UAVX training split and keep their original conditioning setup.
+          </p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Result tables">
+          <span class="tab-pill" aria-hidden="true"></span>
+          <button class="tab" role="tab" id="tab-summary" aria-controls="panel-summary" aria-selected="true">Summary</button>
+          <button class="tab" role="tab" id="tab-recon" aria-controls="panel-recon" aria-selected="false" tabindex="-1">Reconstruction</button>
+          <button class="tab" role="tab" id="tab-gen" aria-controls="panel-gen" aria-selected="false" tabindex="-1">Generation</button>
+          <button class="tab" role="tab" id="tab-dist" aria-controls="panel-dist" aria-selected="false" tabindex="-1">Distribution</button>
+          <button class="tab" role="tab" id="tab-traj" aria-controls="panel-traj" aria-selected="false" tabindex="-1">Trajectory</button>
+        </div>
+
+        <div class="table-panel" id="panel-summary" role="tabpanel" aria-labelledby="tab-summary">
+          <p class="table-caption">Summary of representative methods</p>
+          <div class="table-scroll">
+      <table class="results">
+       <thead>
+        <tr class="group"><th rowspan="2">Method</th><th rowspan="2">Venue</th><th class="sep">Recon.</th><th class="sep" colspan="5">Generation</th><th class="sep" colspan="4">Conditional control</th></tr>
+        <tr><th class="sep">mIoU<span class="u">(%) ↑</span></th><th class="sep">mIoU<span class="u">(%) ↑</span></th><th>FID<sub>3D</sub><span class="u">↓</span></th><th>KID<sub>3D</sub><span class="u">↓</span></th><th>BG-Cons.<span class="u">(%) ↑</span></th><th>FGSC<span class="u">(%) ↑</span></th><th class="sep">Mean axis<span class="u">(%) ↑</span></th><th>Joint<span class="u">(%) ↑</span></th><th>ADE<span class="u">(m) ↓</span></th><th>FDE<span class="u">(m) ↓</span></th></tr>
+       </thead>
+       <tbody>
+        <tr><td>OccSora</td><td class="muted">arXiv &#x27;24</td><td class="sep">8.59</td><td class="sep">0.58</td><td>31.625</td><td>0.679</td><td>28.30</td><td>46.08</td><td class="sep">46.39</td><td>21.58</td><td>2.618</td><td>5.216</td></tr>
+        <tr><td>OccWorld</td><td class="muted">ECCV &#x27;24</td><td class="sep">35.61</td><td class="second sep"><span class="v">18.35</span></td><td class="second"><span class="v">2.476</span></td><td class="best"><span class="v">0.019</span></td><td class="second"><span class="v">52.07</span></td><td>48.13</td><td class="second sep"><span class="v">65.61</span></td><td class="second"><span class="v">57.64</span></td><td class="best"><span class="v">1.527</span></td><td class="best"><span class="v">3.095</span></td></tr>
+        <tr><td>SemCity</td><td class="muted">CVPR &#x27;24</td><td class="second sep"><span class="v">66.55</span></td><td class="sep">0.56</td><td>12.142</td><td>0.165</td><td>0.50</td><td>15.32</td><td class="sep">30.53</td><td>1.72</td><td>3.681</td><td>6.396</td></tr>
+        <tr><td>DynamicCity</td><td class="muted">ICLR &#x27;25</td><td class="sep">56.82</td><td class="sep">17.42</td><td class="best"><span class="v">1.587</span></td><td class="best"><span class="v">0.019</span></td><td>40.66</td><td class="second"><span class="v">52.49</span></td><td class="sep">60.22</td><td>39.27</td><td>1.960</td><td>3.886</td></tr>
+        <tr><td>UniScene</td><td class="muted">CVPR &#x27;25</td><td class="sep">53.66</td><td class="sep">8.73</td><td>11.720</td><td>0.275</td><td>43.78</td><td>44.24</td><td class="sep">58.92</td><td>40.27</td><td class="second"><span class="v">1.665</span></td><td class="second"><span class="v">3.232</span></td></tr>
+        <tr><td>GenieDrive</td><td class="muted">CVPR &#x27;26</td><td class="best sep"><span class="v">67.02</span></td><td class="best sep"><span class="v">38.20</span></td><td>2.499</td><td class="second"><span class="v">0.034</span></td><td class="best"><span class="v">61.59</span></td><td class="best"><span class="v">69.03</span></td><td class="best sep"><span class="v">73.14</span></td><td class="best"><span class="v">64.76</span></td><td>1.834</td><td>3.807</td></tr>
+       </tbody>
+      </table>
+     </div>
+        </div>
+        <div class="table-panel" id="panel-recon" role="tabpanel" aria-labelledby="tab-recon" hidden>
+          <p class="table-caption">Reconstruction performance</p>
+          <div class="table-scroll">
+      <table class="results">
+       <thead>
+        <tr><th>Method</th><th>mIoU<span class="u">(%) ↑</span></th><th>bIoU<span class="u">(%) ↑</span></th><th>F@1v<span class="u">↑</span></th><th>ChgIoU<span class="u">↑</span></th><th>BG-Cons.<span class="u">↑</span></th><th>FGSC<span class="u">↑</span></th><th>SemFlicker<span class="u">↓</span></th></tr>
+       </thead>
+       <tbody>
+        <tr><td>OccSora</td><td>8.59</td><td>22.94</td><td>19.70</td><td>2.83</td><td>34.30</td><td>45.98</td><td>8.38</td></tr>
+        <tr><td>OccWorld</td><td>35.61</td><td>53.29</td><td>59.62</td><td>15.03</td><td>54.24</td><td>52.77</td><td>8.43</td></tr>
+        <tr><td>SemCity</td><td class="second"><span class="v">66.55</span></td><td>51.05</td><td>66.16</td><td class="second"><span class="v">26.80</span></td><td class="second"><span class="v">61.11</span></td><td>64.50</td><td class="best"><span class="v">4.20</span></td></tr>
+        <tr><td>DynamicCity</td><td>56.82</td><td class="second"><span class="v">64.93</span></td><td class="second"><span class="v">78.30</span></td><td>18.11</td><td class="best"><span class="v">61.65</span></td><td class="second"><span class="v">66.18</span></td><td>7.14</td></tr>
+        <tr><td>UniScene</td><td>53.66</td><td>62.63</td><td>75.64</td><td>21.94</td><td>54.47</td><td>61.94</td><td>7.96</td></tr>
+        <tr><td>GenieDrive</td><td class="best"><span class="v">67.02</span></td><td class="best"><span class="v">73.10</span></td><td class="best"><span class="v">85.65</span></td><td class="best"><span class="v">29.75</span></td><td>56.28</td><td class="best"><span class="v">67.18</span></td><td class="second"><span class="v">6.63</span></td></tr>
+       </tbody>
+      </table>
+     </div>
+        </div>
+        <div class="table-panel" id="panel-gen" role="tabpanel" aria-labelledby="tab-gen" hidden>
+          <p class="table-caption">Generation performance under each method's native conditioning</p>
+          <div class="table-scroll">
+      <table class="results">
+       <thead>
+        <tr class="group"><th rowspan="2">Method</th><th rowspan="2">Condition</th><th class="sep" colspan="2">Semantic fidelity</th><th class="sep" colspan="3">Temporal consistency</th></tr>
+        <tr><th class="sep">mIoU<span class="u">(%) ↑</span></th><th>bIoU<span class="u">(%) ↑</span></th><th class="sep">BG-Cons.<span class="u">↑</span></th><th>FGSC<span class="u">↑</span></th><th>SemFlicker<span class="u">↓</span></th></tr>
+       </thead>
+       <tbody>
+        <tr><td>OccSora</td><td class="muted">Trajectory</td><td class="sep">0.58</td><td>2.88</td><td class="sep">28.30</td><td>46.08</td><td class="best"><span class="v">1.32</span></td></tr>
+        <tr><td>OccWorld</td><td class="muted">History</td><td class="second sep"><span class="v">18.35</span></td><td class="second"><span class="v">36.04</span></td><td class="second sep"><span class="v">52.07</span></td><td>48.13</td><td>8.82</td></tr>
+        <tr><td>SemCity</td><td class="muted">Single-frame</td><td class="sep">0.56</td><td>4.40</td><td class="sep">0.50</td><td>15.32</td><td>13.67</td></tr>
+        <tr><td>DynamicCity</td><td class="muted">History + trajectory</td><td class="sep">17.42</td><td>29.47</td><td class="sep">40.66</td><td class="second"><span class="v">52.49</span></td><td>10.96</td></tr>
+        <tr><td>UniScene</td><td class="muted">BEV layout</td><td class="sep">8.73</td><td>12.77</td><td class="sep">43.78</td><td>44.24</td><td class="second"><span class="v">5.06</span></td></tr>
+        <tr><td>GenieDrive</td><td class="muted">Current occupancy + control</td><td class="best sep"><span class="v">38.20</span></td><td class="best"><span class="v">52.98</span></td><td class="best sep"><span class="v">61.59</span></td><td class="best"><span class="v">69.03</span></td><td>5.88</td></tr>
+       </tbody>
+      </table>
+     </div>
+        </div>
+        <div class="table-panel" id="panel-dist" role="tabpanel" aria-labelledby="tab-dist" hidden>
+          <p class="table-caption">Distributional quality of 4D occupancy generation</p>
+          <div class="table-scroll">
+      <table class="results">
+       <thead>
+        <tr class="group"><th rowspan="2">Method</th><th class="sep" colspan="5">2D (rendered occupancy)</th><th class="sep" colspan="5">3D (occupancy features)</th></tr>
+        <tr><th class="sep">IS<span class="u">↑</span></th><th>FID<span class="u">↓</span></th><th>KID<span class="u">↓</span></th><th>P<span class="u">↑</span></th><th>R<span class="u">↑</span></th><th class="sep">IS<span class="u">↑</span></th><th>FID<span class="u">↓</span></th><th>KID<span class="u">↓</span></th><th>P<span class="u">↑</span></th><th>R<span class="u">↑</span></th></tr>
+       </thead>
+       <tbody>
+        <tr><td>OccSora</td><td class="sep">1.008</td><td>616.812</td><td>4.609</td><td>0.222</td><td>0.000</td><td class="best sep"><span class="v">2.635</span></td><td>31.625</td><td>0.679</td><td>0.107</td><td>0.225</td></tr>
+        <tr><td>OccWorld</td><td class="second sep"><span class="v">1.010</span></td><td>48.829</td><td>0.162</td><td>0.943</td><td>0.060</td><td class="sep">1.256</td><td class="second"><span class="v">2.476</span></td><td class="best"><span class="v">0.019</span></td><td class="second"><span class="v">0.887</span></td><td>0.440</td></tr>
+        <tr><td>SemCity</td><td class="best sep"><span class="v">1.014</span></td><td class="second"><span class="v">25.253</span></td><td class="best"><span class="v">0.059</span></td><td>0.719</td><td class="second"><span class="v">0.169</span></td><td class="sep">1.322</td><td>12.142</td><td>0.165</td><td>0.391</td><td>0.546</td></tr>
+        <tr><td>DynamicCity</td><td class="sep">1.007</td><td class="best"><span class="v">16.885</span></td><td class="second"><span class="v">0.062</span></td><td class="best"><span class="v">0.991</span></td><td>0.068</td><td class="sep">1.129</td><td class="best"><span class="v">1.587</span></td><td class="best"><span class="v">0.019</span></td><td class="best"><span class="v">0.907</span></td><td class="second"><span class="v">0.586</span></td></tr>
+        <tr><td>UniScene</td><td class="sep">1.007</td><td>304.984</td><td>1.827</td><td>0.752</td><td>0.000</td><td class="second sep"><span class="v">1.727</span></td><td>11.720</td><td>0.275</td><td>0.361</td><td>0.113</td></tr>
+        <tr><td>GenieDrive</td><td class="second sep"><span class="v">1.010</span></td><td>31.520</td><td>0.107</td><td class="second"><span class="v">0.964</span></td><td class="best"><span class="v">0.422</span></td><td class="sep">1.201</td><td>2.499</td><td class="second"><span class="v">0.034</span></td><td>0.868</td><td class="best"><span class="v">0.601</span></td></tr>
+       </tbody>
+      </table>
+     </div>
+        </div>
+        <div class="table-panel" id="panel-traj" role="tabpanel" aria-labelledby="tab-traj" hidden>
+          <p class="table-caption">Trajectory recovery performance</p>
+          <div class="table-scroll">
+      <table class="results">
+       <thead>
+        <tr><th>Method</th><th>ADE<span class="u">(m) ↓</span></th><th>FDE<span class="u">(m) ↓</span></th><th>Velocity MAE<span class="u">(m/s) ↓</span></th><th>Yaw MAE<span class="u">(°) ↓</span></th><th>Roll MAE<span class="u">(°) ↓</span></th><th>Pitch MAE<span class="u">(°) ↓</span></th></tr>
+       </thead>
+       <tbody>
+        <tr><td>OccSora</td><td>2.618</td><td>5.216</td><td>1.415</td><td>2.52</td><td class="best"><span class="v">2.52</span></td><td class="second"><span class="v">1.96</span></td></tr>
+        <tr><td>OccWorld</td><td class="best"><span class="v">1.527</span></td><td class="best"><span class="v">3.095</span></td><td class="best"><span class="v">1.044</span></td><td>2.040</td><td>2.545</td><td>1.999</td></tr>
+        <tr><td>SemCity</td><td>3.681</td><td>6.396</td><td>4.560</td><td>3.74</td><td>3.31</td><td>3.20</td></tr>
+        <tr><td>DynamicCity</td><td>1.960</td><td>3.886</td><td>1.279</td><td>2.408</td><td>2.566</td><td class="best"><span class="v">1.950</span></td></tr>
+        <tr><td>UniScene</td><td class="second"><span class="v">1.665</span></td><td class="second"><span class="v">3.232</span></td><td>1.172</td><td class="best"><span class="v">1.569</span></td><td>2.596</td><td>2.088</td></tr>
+        <tr><td>GenieDrive</td><td>1.834</td><td>3.807</td><td class="second"><span class="v">1.109</span></td><td class="second"><span class="v">1.931</span></td><td class="second"><span class="v">2.536</span></td><td>2.058</td></tr>
+       </tbody>
+      </table>
+     </div>
+        </div>
+        <div class="table-legend" aria-hidden="true">
+          <span><span class="swatch" style="background:var(--best-cell)"></span>Best</span>
+          <span><span class="swatch" style="background:var(--second-cell)"></span>Second best</span>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="tldr findings">
+          <span class="tldr-title">Key findings</span>
+          <ul class="icon-list">
+            <li><span class="emoji" aria-hidden="true">🧱</span><span><b>Reconstruction favors frame-wise encoders.</b> GenieDrive and SemCity encode each frame independently and obtain the highest semantic mIoU (67.02 and 66.55), while DynamicCity's joint spatio-temporal compression gives the highest background consistency (61.65). Spatial fidelity and cross-frame structure preservation favor different designs.</span></li>
+            <li><span class="emoji" aria-hidden="true">⏱️</span><span><b>Generation degrades over the horizon.</b> Frame-wise semantic accuracy declines markedly for OccWorld, DynamicCity and GenieDrive, and background and foreground consistency decline or fluctuate. Observed 3D context helps overall, yet does not keep predictions stable through the sequence.</span></li>
+            <li><span class="emoji" aria-hidden="true">🕹️</span><span><b>Control is far from solved.</b> Trajectory-conditioned OccSora and DynamicCity still reach endpoint errors of 5.216&nbsp;m and 3.886&nbsp;m, and even the strongest method, GenieDrive, reaches a joint command recognition accuracy of only 64.76%.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="container is-wide">
+        <figure class="figure" style="margin-top:2.5rem">
+          <img src="static/images/temporal_consistency.webp" width="2600" height="645" loading="lazy"
+               alt="Frame-wise BG-Cons., FGSC, SemFlicker and semantic mIoU across the 16-frame horizon for DynamicCity, GenieDrive, OccSora, OccWorld, SemCity and UniScene.">
+          <figcaption class="figure-caption">Frame-wise temporal consistency and semantic fidelity</figcaption>
+        </figure>
+      </div>
+
+      <div class="container">
+        <div class="two-col">
+          <figure class="figure">
+            <img src="static/images/command_radar.webp" width="1300" height="801" loading="lazy"
+                 alt="Radar chart of command recognition accuracy on planar, vertical, yaw, mean axis and joint axes for the six methods; GenieDrive is highest on every axis.">
+          </figure>
+          <div class="prose">
+            <p>
+              <b>Command recognition accuracy.</b> A frozen three-head recognizer checks whether generated occupancy follows the
+              requested planar (stationary, forward, backward, left, right), vertical (altitude hold, ascend, descend) and yaw
+              (heading hold, left, right) commands. Joint accuracy requires all three axes to be correct for the same clip.
+              For methods without explicit motion conditions, these scores serve as motion diagnostics.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Qualitative ===================== -->
+    <section class="section is-light" id="qualitative">
+      <div class="container">
+        <h2 class="section-title">Qualitative Results</h2>
+        <figure class="figure">
+          <img src="static/images/qualitative.webp" width="2200" height="826" loading="lazy"
+               alt="Ground-truth occupancy (top) and GenieDrive generations (bottom) at frames T=1, 6, 11 and 16; foreground objects visible early become incomplete or disappear later.">
+        </figure>
+        <div class="prose narrow">
+          <p>
+            Ground-truth occupancy (top) and GenieDrive outputs (bottom) at frames <i>T</i> = 1, 6, 11 and 16. GenieDrive
+            captures the coarse road layout but does not consistently preserve foreground structure: objects visible at
+            <i>T</i> = 1 and 6 become incomplete or disappear at <i>T</i> = 11 and 16. Occupancy generation methods developed
+            for ground environments still struggle with continuously changing aerial viewpoints, which motivates methods
+            tailored to UAV scenarios.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== BibTeX ===================== -->
+    <section class="section" id="bibtex">
+      <div class="container">
+        <div class="bibtex-header">
+          <h2 class="section-title">BibTeX</h2>
+          <button class="copy-btn" type="button" title="Copy BibTeX to clipboard">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span class="copy-text">Copy</span>
+          </button>
+        </div>
+        <!-- Add the arXiv identifier (or the proceedings entry) once available. -->
+<pre class="bibtex" id="bibtex-code"><code>@misc{nong2026dynamicairspace,
+  title  = {Dynamic Airspace: A Benchmark for 4D Semantic Occupancy Generation for UAV},
+  author = {Nong, Wenli and Zhou, Mingkang and Zhou, Wenzhuo and Zhang, Yixin and Wang, Lei and Wang, Tianyu and Yao, Yue},
+  year   = {2026}
+}</code></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      This page is adapted from the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener">Academic Project Page Template</a>,
+      which was adapted from the <a href="https://nerfies.github.io" target="_blank" rel="noopener">Nerfies</a> project page.
+    </p>
+  </footer>
+
+</body>
+</html>
