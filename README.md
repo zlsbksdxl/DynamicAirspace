@@ -81,30 +81,29 @@ UAVX replays 6-DoF UAV trajectories in CARLA-Air under low, medium and high traf
 
 ## 🏁 Benchmark
 
-We benchmark static triplane diffusion (SemCity, a single-frame reference), autoregressive forecasting (OccWorld and GenieDrive) and 4D conditional diffusion (OccSora, DynamicCity and UniScene). All models are trained from scratch on the UAVX training split and keep their original conditioning setup. **Bold**: best, <ins>underlined</ins>: second best.
+We benchmark static triplane diffusion (SemCity, a single-frame reference), autoregressive forecasting (OccWorld and GenieDrive) and 4D conditional diffusion (OccSora, DynamicCity and UniScene). All models are trained from scratch on the UAVX training split and keep their original conditioning setup. mIoU, BG-Cons., FGSC and command accuracy (mean axis, joint) are in %, ADE and FDE in meters. **Bold**: best, <ins>underlined</ins>: second best.
 
 <table>
   <thead>
     <tr>
       <th rowspan="2" align="left">Method</th>
-      <th rowspan="2" align="left">Venue</th>
       <th>Recon.</th>
       <th colspan="5">Generation</th>
       <th colspan="4">Conditional control</th>
     </tr>
     <tr>
-      <th>mIoU (%) ↑</th>
-      <th>mIoU (%) ↑</th><th>FID<sub>3D</sub> ↓</th><th>KID<sub>3D</sub> ↓</th><th>BG-Cons. (%) ↑</th><th>FGSC (%) ↑</th>
-      <th>Mean axis (%) ↑</th><th>Joint (%) ↑</th><th>ADE (m) ↓</th><th>FDE (m) ↓</th>
+      <th>mIoU ↑</th>
+      <th>mIoU ↑</th><th>FID<sub>3D</sub> ↓</th><th>KID<sub>3D</sub> ↓</th><th>BG-Cons. ↑</th><th>FGSC ↑</th>
+      <th>Mean axis ↑</th><th>Joint ↑</th><th>ADE ↓</th><th>FDE ↓</th>
     </tr>
   </thead>
   <tbody>
-    <tr><td>OccSora</td><td>arXiv'24</td><td align="right">8.59</td><td align="right">0.58</td><td align="right">31.625</td><td align="right">0.679</td><td align="right">28.30</td><td align="right">46.08</td><td align="right">46.39</td><td align="right">21.58</td><td align="right">2.618</td><td align="right">5.216</td></tr>
-    <tr><td>OccWorld</td><td>ECCV'24</td><td align="right">35.61</td><td align="right"><ins>18.35</ins></td><td align="right"><ins>2.476</ins></td><td align="right"><b>0.019</b></td><td align="right"><ins>52.07</ins></td><td align="right">48.13</td><td align="right"><ins>65.61</ins></td><td align="right"><ins>57.64</ins></td><td align="right"><b>1.527</b></td><td align="right"><b>3.095</b></td></tr>
-    <tr><td>SemCity</td><td>CVPR'24</td><td align="right"><ins>66.55</ins></td><td align="right">0.56</td><td align="right">12.142</td><td align="right">0.165</td><td align="right">0.50</td><td align="right">15.32</td><td align="right">30.53</td><td align="right">1.72</td><td align="right">3.681</td><td align="right">6.396</td></tr>
-    <tr><td>DynamicCity</td><td>ICLR'25</td><td align="right">56.82</td><td align="right">17.42</td><td align="right"><b>1.587</b></td><td align="right"><b>0.019</b></td><td align="right">40.66</td><td align="right"><ins>52.49</ins></td><td align="right">60.22</td><td align="right">39.27</td><td align="right">1.960</td><td align="right">3.886</td></tr>
-    <tr><td>UniScene</td><td>CVPR'25</td><td align="right">53.66</td><td align="right">8.73</td><td align="right">11.720</td><td align="right">0.275</td><td align="right">43.78</td><td align="right">44.24</td><td align="right">58.92</td><td align="right">40.27</td><td align="right"><ins>1.665</ins></td><td align="right"><ins>3.232</ins></td></tr>
-    <tr><td>GenieDrive</td><td>CVPR'26</td><td align="right"><b>67.02</b></td><td align="right"><b>38.20</b></td><td align="right">2.499</td><td align="right"><ins>0.034</ins></td><td align="right"><b>61.59</b></td><td align="right"><b>69.03</b></td><td align="right"><b>73.14</b></td><td align="right"><b>64.76</b></td><td align="right">1.834</td><td align="right">3.807</td></tr>
+    <tr><td>OccSora<br><sub>arXiv'24</sub></td><td align="right">8.59</td><td align="right">0.58</td><td align="right">31.625</td><td align="right">0.679</td><td align="right">28.30</td><td align="right">46.08</td><td align="right">46.39</td><td align="right">21.58</td><td align="right">2.618</td><td align="right">5.216</td></tr>
+    <tr><td>OccWorld<br><sub>ECCV'24</sub></td><td align="right">35.61</td><td align="right"><ins>18.35</ins></td><td align="right"><ins>2.476</ins></td><td align="right"><b>0.019</b></td><td align="right"><ins>52.07</ins></td><td align="right">48.13</td><td align="right"><ins>65.61</ins></td><td align="right"><ins>57.64</ins></td><td align="right"><b>1.527</b></td><td align="right"><b>3.095</b></td></tr>
+    <tr><td>SemCity<br><sub>CVPR'24</sub></td><td align="right"><ins>66.55</ins></td><td align="right">0.56</td><td align="right">12.142</td><td align="right">0.165</td><td align="right">0.50</td><td align="right">15.32</td><td align="right">30.53</td><td align="right">1.72</td><td align="right">3.681</td><td align="right">6.396</td></tr>
+    <tr><td>DynamicCity<br><sub>ICLR'25</sub></td><td align="right">56.82</td><td align="right">17.42</td><td align="right"><b>1.587</b></td><td align="right"><b>0.019</b></td><td align="right">40.66</td><td align="right"><ins>52.49</ins></td><td align="right">60.22</td><td align="right">39.27</td><td align="right">1.960</td><td align="right">3.886</td></tr>
+    <tr><td>UniScene<br><sub>CVPR'25</sub></td><td align="right">53.66</td><td align="right">8.73</td><td align="right">11.720</td><td align="right">0.275</td><td align="right">43.78</td><td align="right">44.24</td><td align="right">58.92</td><td align="right">40.27</td><td align="right"><ins>1.665</ins></td><td align="right"><ins>3.232</ins></td></tr>
+    <tr><td>GenieDrive<br><sub>CVPR'26</sub></td><td align="right"><b>67.02</b></td><td align="right"><b>38.20</b></td><td align="right">2.499</td><td align="right"><ins>0.034</ins></td><td align="right"><b>61.59</b></td><td align="right"><b>69.03</b></td><td align="right"><b>73.14</b></td><td align="right"><b>64.76</b></td><td align="right">1.834</td><td align="right">3.807</td></tr>
   </tbody>
 </table>
 
@@ -128,7 +127,8 @@ If you find this work useful, please consider citing:
 ```bibtex
 @misc{nong2026dynamicairspace,
   title  = {Dynamic Airspace: A Benchmark for 4D Semantic Occupancy Generation for UAV},
-  author = {Nong, Wenli and Zhou, Mingkang and Zhou, Wenzhuo and Zhang, Yixin and Wang, Lei and Wang, Tianyu and Yao, Yue},
+  author = {Nong, Wenli and Zhou, Mingkang and Zhou, Wenzhuo and Zhang, Yixin and
+            Wang, Lei and Wang, Tianyu and Yao, Yue},
   year   = {2026}
 }
 ```
