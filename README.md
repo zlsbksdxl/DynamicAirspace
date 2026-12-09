@@ -22,7 +22,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Paper-Coming%20soon-9f9f9f?style=for-the-badge&logo=arxiv&logoColor=white" alt="Paper: coming soon">
+  <a href="https://arxiv.org/abs/2612.08574"><img src="https://img.shields.io/badge/arXiv-2612.08574-b31b1b?style=for-the-badge&logo=arxiv&logoColor=white" alt="arXiv 2612.08574"></a>
   &nbsp;
   <a href="https://zlsbksdxl.github.io/DynamicAirspace/"><img src="https://img.shields.io/badge/Project-Page-ff8c42?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Project page"></a>
   &nbsp;
@@ -42,8 +42,9 @@
 
 ## 📢 News
 
+- **[2026-12-05]** The paper is on [arXiv](https://arxiv.org/abs/2612.08574).
 - **[2026-12-05]** The project page and the teaser video are online.
-- **[Coming soon]** The paper, the code and the UAVX dataset. Watch this repository to be notified when they are released.
+- **[Coming soon]** The code and the UAVX dataset. Watch this repository to be notified when they are released.
 
 ## 🚀 Overview
 
@@ -116,7 +117,7 @@ The full reconstruction, generation, distribution and trajectory tables are on t
 ## 🗺️ Release Plan
 
 - [x] Project page and teaser video
-- [ ] Paper (arXiv)
+- [x] Paper ([arXiv](https://arxiv.org/abs/2612.08574))
 - [ ] Code
 - [ ] UAVX dataset
 
@@ -126,10 +127,15 @@ If you find this work useful, please consider citing:
 
 ```bibtex
 @misc{nong2026dynamicairspace,
-  title  = {Dynamic Airspace: A Benchmark for 4D Semantic Occupancy Generation for UAV},
-  author = {Nong, Wenli and Zhou, Mingkang and Zhou, Wenzhuo and Zhang, Yixin and
-            Wang, Lei and Wang, Tianyu and Yao, Yue},
-  year   = {2026}
+  title         = {Dynamic Airspace: A Benchmark for 4D Semantic
+                   Occupancy Generation for UAV},
+  author        = {Nong, Wenli and Zhou, Mingkang and Zhou, Wenzhuo and
+                   Zhang, Yixin and Wang, Lei and Wang, Tianyu and Yao, Yue},
+  year          = {2026},
+  eprint        = {2612.08574},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2612.08574}
 }
 ```
 
